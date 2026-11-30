@@ -1,0 +1,236 @@
+:root {
+  --bg: #f4f6f8;          
+  --surface: #ffffff;     
+  --primary: #0f4c5c;     
+  --primary-end: #147d8c; 
+  --accent: #d95d39;      
+  --text: #1f2937;        
+  --muted-text: #4b5563;  
+  --border: #d1d5db;      
+  --error: #dc2626;     
+  --shadow: rgba(15, 76, 92, 0.12);
+}
+
+
+.dark {
+  --bg: #111827;
+  --surface: #1f2937;
+  --primary: #38bdf8;
+  --primary-end: #0284c7;
+  --accent: #fb923c;
+  --text: #f9fafb;
+  --muted-text: #9ca3af;
+  --border: #374151;
+  --error: #f87171;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+
+.form-box {
+  background-color: var(--surface);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px var(--shadow);
+  overflow: hidden;
+}
+
+
+.form-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-end));
+  color: var(--surface);
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+form {
+  padding: 28px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+
+label {
+  display: block;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.required {
+  color: var(--error);
+  font-weight: bold;
+}
+
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: inherit;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+
+input:not(:placeholder-shown):invalid {
+  border-color: var(--error);
+}
+
+
+.hint {
+  display: block;
+  color: var(--muted-text);
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
+
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--accent);
+}
+
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+} 
+
+
+
+input:not(:placeholder-shown):invalid,
+input:user-invalid,
+select:user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+  outline: none;
+}
+
+
+input:not(:placeholder-shown):valid,
+input:user-valid,
+select:user-valid {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+
+input:focus:invalid {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+input:focus:valid {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+
+.form-group.error input,
+.form-group.error select {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.form-group.error input:focus,
+.form-group.error select:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+
+.form-group.success input,
+.form-group.success select {
+  border-color: #16a34a;
+  background-color: #ffffff;
+}
+
+.form-group.success input:focus,
+.form-group.success select:focus {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+
+.error-msg {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  min-height: 16px;
+}
