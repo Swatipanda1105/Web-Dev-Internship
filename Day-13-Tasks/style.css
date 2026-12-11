@@ -1,0 +1,674 @@
+/* :root {
+  --bg: #f4f6f8;          
+  --surface: #ffffff;     
+  --primary: #0f4c5c;     
+  --primary-end: #147d8c; 
+  --accent: #d95d39;      
+  --text: #1f2937;        
+  --muted-text: #4b5563;  
+  --border: #d1d5db;      
+  --error: #dc2626;     
+  --shadow: rgba(15, 76, 92, 0.12);
+  --font-heading: 'Poppins','Segoe UI',Arial, sans-serif;
+  --font-body:'Inter','Segoe UI', Roboto, sans-serif;
+  --text-muted: #555555;
+  --link-color: #0056b3;
+  --link-visited: #5a2d82;
+  --link-hover: #003d80;
+  --link-active: #b30000;
+  --space-1:0.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:2rem;
+}
+
+
+.dark {
+  --bg: #111827;
+  --surface: #1f2937;
+  --primary: #38bdf8;
+  --primary-end: #0284c7;
+  --accent: #fb923c;
+  --text: #f9fafb;
+  --muted-text: #9ca3af;
+  --border: #374151;
+  --error: #f87171;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+
+*, *::before, *::after{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin:0 ;
+  min-height:100vh;
+  padding: var(--space-2);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family:var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.form-box {
+  background-color: var(--surface);
+  width:100%;
+  max-width:480px;
+  margin:var(--space-4)auto;
+  padding:var(space-4);
+  border:1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius:12px;
+  box-shadow: 0 10px 25px var(--shadow);
+
+}
+
+.badge{
+  font-size:0.75rem;
+  font-weight:600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align:center;
+  color: var(--primary);
+  margin:0 0 var(--space-1);
+
+}
+
+h1{
+font-family:var(--font-heading);
+font-size: clamp(1.75rem, 4vw, 2.5rem);
+font-weight:700;
+text-align: center;
+letter-spacing: 0.5px;
+margin: 0 0 var(--space-1);
+
+}
+
+
+.intro {
+  max-width:65ch;
+  margin: 0 auto var(--space-3);
+  text-align:center;
+  color: var(--muted-text);
+}
+
+.field{
+  margin-bottom: var(--space-2);
+}
+
+label{
+
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.required {
+  color: var(--error-color, #d93025);
+
+}
+
+input,textarea,select,button {
+  font:inherit;
+}
+
+
+
+
+.form-box {
+  background-color: var(--surface);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px var(--shadow);
+  overflow: hidden;
+}
+
+
+.form-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-end));
+  color: var(--surface);
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+form {
+  padding: 28px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+
+label {
+  display: block;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25px;
+}
+
+.required {
+  color: var(--error);
+  font-weight: bold;
+}
+
+
+input,textarea,select,button
+select {
+  font:inherit;
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: inherit;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+  font-style:italic;
+  color:var(--text-muted);
+  border-color: var(--accent);
+}
+
+
+input:focus,textarea:focus, select:focus {
+
+  outline:none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3pxrgba(217,93,57,0.15);
+
+}
+
+.hint{
+  display: block;
+  color: var(--text-muted);
+  font-size:0.85rem;
+  margin-top:0.25rem;
+}
+
+input:not(:placeholder-shown):invalid {
+  border-color: var(--error);
+}
+
+
+.hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+
+button[type="submit"] {
+  display:block;
+  width:100%;
+  padding:0.85rem;
+  margin-top: var(--space-3);
+  background-color: var(--primary);
+  color:var(--surface);
+  border:none;
+  border-radius: 8px;
+  font:inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--accent);
+}
+
+input::placeholder,textarea::placeholder {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+login-link{
+  text-align: center;
+}
+
+.login-link a:link{
+  margin-top: var(--space-3);
+  color: var(--link-color);
+  text-decoration:none;
+  text-decoration:none;
+
+}
+.login-link a:visited {
+  color:var(--link-visited);
+}
+
+.login-link a:link{
+
+  color:var(--link-color);
+  text-decoration: none;
+}
+
+.login-link a:hover{
+  color:var(--link-hover);
+  text-decoration:underline;
+}
+.login-link a:focus{
+
+  outline:2px solid var(--link-color);
+  outline-offset:2px;
+
+}
+
+.login-link a:active{
+  color: var(--link-active);
+}
+
+.container { 
+width: 100%;
+max-width: 550px;
+margin: 0 auto;
+
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+} 
+
+
+
+input:not(:placeholder-shown):invalid,
+input:user-invalid,
+select:user-invalid,
+.field.error input,
+.field.error select {
+  border-color: var(--error);
+  background-color: #fef2f2;
+  outline: none;
+}
+
+
+input:not(:placeholder-shown):valid,
+input:user-valid,
+select:user-valid {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+
+input:focus:invalid {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+input:focus:valid {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.error-msg{
+  display:block;
+  color:var(--error);
+  font-size:12px;
+  font-weight:500;
+  margin-top:0.25rem;
+}
+
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+
+.form-group.error input,
+.form-group.error select {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.form-group.error input:focus,
+.form-group.error select:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+
+.form-group.success input,
+.form-group.success select {
+  border-color: #16a34a;
+  background-color: #ffffff;
+}
+
+.form-group.success input:focus,
+.form-group.success select:focus {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+
+.error-msg {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+
+
+ */
+
+ /* 1. Global Reset (Must be the very first rule in the file) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: var(--space-2);
+}
+
+/* 2. Day 11 Colors, Day 12 Fonts & Day 13 Spacing Scale */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --primary: #0f4c5c;
+  --primary-end: #147d8c;
+  --accent: #d95d39;
+  --text: #1f2937;
+  --muted-text: #4b5563;
+  --border: #d1d5db;
+  --error: #dc2626;
+  --shadow: rgba(15, 76, 92, 0.12);
+
+  --font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Roboto, sans-serif;
+
+  --text-muted: #555555;
+  --link-color: #0056b3;
+  --link-visited: #5a2d82;
+  --link-hover: #003d80;
+  --link-active: #b30000;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+}
+
+.dark {
+  --bg: #111827;
+  --surface: #1f2937;
+  --primary: #38bdf8;
+  --primary-end: #0284c7;
+  --accent: #fb923c;
+  --text: #f9fafb;
+  --muted-text: #9ca3af;
+  --border: #374151;
+  --error: #f87171;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* 3. Card Box Model (.form-box replaces .container) */
+.form-box {
+  background-color: var(--surface);
+  width: 100%;
+  max-width: 480px;
+  margin: var(--space-4) auto;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--shadow);
+}
+
+/* 4. Header & Intro Spacing */
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--primary);
+  margin: 0 0 var(--space-1);
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+  margin: 0 0 var(--space-1);
+}
+
+.intro {
+  max-width: 65ch;
+  margin: 0 auto var(--space-3);
+  text-align: center;
+  color: var(--muted-text);
+}
+
+/* 5. Form Fields & Labels (.field replaces .form-group) */
+.field {
+  margin-bottom: var(--space-2);
+  min-width: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+label {
+  display: block;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.required {
+  color: var(--error);
+  font-weight: bold;
+}
+
+/* 6. Inputs, Textarea & Select */
+input,
+textarea,
+select {
+  font: inherit;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 93, 57, 0.15);
+}
+
+.hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.error-msg {
+  display: block;
+  color: var(--error);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+/* 7. Submit Button */
+button,
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: var(--space-3);
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover,
+button[type="submit"]:hover {
+  background-color: var(--accent);
+}
+
+/* 8. Login Link */
+.login-link {
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.login-link a:link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.login-link a:visited {
+  color: var(--link-visited);
+}
+
+.login-link a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.login-link a:focus {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.login-link a:active {
+  color: var(--link-active);
+}
+
+/* 9. Validation States */
+input:not(:placeholder-shown):user-invalid,
+select:user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+input:not(:placeholder-shown):user-valid,
+select:user-valid {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+.field.error input,
+.field.error select {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.field.success input,
+.field.success select {
+  border-color: #16a34a;
+  background-color: #ffffff;
+}
+
+/* 10. Mobile & 320px Overflow Protection */
+@media (max-width: 480px) {
+  .form-box {
+    padding: var(--space-3);
+    margin: var(--space-2) auto;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+
